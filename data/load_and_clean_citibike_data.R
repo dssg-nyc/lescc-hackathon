@@ -48,6 +48,6 @@ combined <- csv_files |>
 
 write_csv(combined, "citibike_to_allen_street_malls.csv")
 
-zip("citibike_to_allen_street_malls.zip")
+zip("citibike_to_allen_street_malls.zip", "citibike_to_allen_street_malls.csv")
 
 unlink(c("citibike_to_allen_street_malls.csv", csv_dir), recursive = TRUE)
