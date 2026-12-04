@@ -11,6 +11,14 @@ describe("Caveat", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sources" }));
     expect(onSources).toHaveBeenCalled();
   });
+
+  it("renders only the Sources button when text is empty", () => {
+    const onSources = vi.fn();
+    const { container } = render(<Caveat text="" onSources={onSources} />);
+    expect(container.querySelector(".caveat")?.textContent).toBe("Sources");
+    fireEvent.click(screen.getByRole("button", { name: "Sources" }));
+    expect(onSources).toHaveBeenCalled();
+  });
 });
 
 describe("SourceSheet", () => {

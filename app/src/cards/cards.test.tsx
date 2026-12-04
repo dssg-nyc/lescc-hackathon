@@ -69,7 +69,11 @@ describe("cards with real data", () => {
     render(<CardBody card={card("history")} {...base()} />);
     const img = screen.getByRole("img");
     expect(img).toHaveAttribute("src", "/assets/aistudio/image_ace336c1.png");
-    expect(screen.getByText("The former public bathroom as part of the above ground train on Allen Street")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "The site, formerly home to a public bathroom, was typical of the noisy and sunlight-starved streetscape that did not encourage neighborhood gatherings.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("demographics renders a table row per ring", () => {
@@ -86,11 +90,27 @@ describe("cards with real data", () => {
     expect(screen.getByText(/trend range for 2029: \$69,067–\$78,230/i)).toBeInTheDocument();
   });
 
-  it("value shows food-service vs arts jobs and labels missing revenue as awaiting data", () => {
+  it("value shows food-service vs arts jobs and food supply without revenue", () => {
     render(<CardBody card={card("value")} {...base()} />);
     expect(screen.getByText(/food service jobs/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/awaiting data/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/not food truck/i)).toBeInTheDocument();
+    expect(screen.getByText(/restaurants within half a mile/i)).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /revenue/i })).not.toBeInTheDocument();
+  });
+
+  it("market shows the map image and market share captions", () => {
+    render(<CardBody card={card("market")} {...base()} />);
+    const img = screen.getByRole("img");
+    expect(img).toHaveAttribute("src", "/assets/aistudio/map-screenshot_66f537c5.png");
+    expect(
+      screen.getByText(
+        "Market share analysis shows a food truck site in this location would split market share with Essex Market nearly evenly.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "There is only one neighborhood (in green) that would see a higher market share: West Village.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("summary asks for a vote and sends the choice", () => {

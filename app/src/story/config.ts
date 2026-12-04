@@ -1,6 +1,8 @@
-// Story config: nine cards, one hash route each (see docs/story-cards-plan.md).
+// Story config: cards, one hash route each (see docs/story-cards-plan.md).
 // Every number on screen must come from public/data/*.json with a source.
 // Null values render as "awaiting data". Do not invent them.
+
+import type { SheetSource } from "../components/SourceSheet";
 
 export type CardId =
   | "intro"
@@ -11,6 +13,7 @@ export type CardId =
   | "history"
   | "demographics"
   | "value"
+  | "market"
   | "summary"
   | "results";
 
@@ -24,6 +27,8 @@ export interface Card {
   caveat: string;
   tone: CardTone;
   dataFile: string | null; // file under public/data/
+  sources?: readonly SheetSource[]; // optional inline sources for text/image-only cards
+  showCaveat?: boolean; // when false, show only the Sources link inline
   waitsForInput?: boolean; // autoplay holds until the user answers
 }
 
@@ -78,14 +83,14 @@ export const CARDS: readonly Card[] = [
   {
     id: "history",
     label: "HISTORY",
-    headline: "Under the elevated train.",
+    headline: "Life Under the Tracks",
     caveat: "Archival photograph of the Allen Street elevated train corridor (dated 7-13-31).",
     tone: "dark",
     dataFile: null,
   },
   {
     id: "demographics",
-    label: "RINGS",
+    label: "THE PRESENT",
     headline: "Who lives within half a mile, one mile, and two miles.",
     caveat: "Tracts crossing a ring are area-weighted. Projection is a trend range, not a forecast.",
     tone: "light",
@@ -93,11 +98,27 @@ export const CARDS: readonly Card[] = [
   },
   {
     id: "value",
-    label: "VALUE",
-    headline: "Arts center vs food trucks.",
+    label: "THE FUTURE",
+    headline: "Cultural center or food spot?",
     caveat: "Not a like-for-like comparison. Parks café figures are concession comparables, not food truck benchmarks.",
     tone: "green",
     dataFile: "value.json",
+  },
+  {
+    id: "market",
+    label: "THE MARKET",
+    headline: "It's a tight market for eateries.",
+    caveat: "Huff Gravity Model market share analysis across NYC ZIP codes comparing a proposed food truck site at 76 Delancey St with Essex Market.",
+    showCaveat: false,
+    tone: "dark",
+    dataFile: null,
+    sources: [
+      {
+        name: "Huff Gravity Model",
+        url: "https://github.com/dssg-nyc/lescc-hackathon/blob/main/notebooks/foodtruck_attractiveness_gravity.ipynb",
+        pulled: null,
+      },
+    ],
   },
   {
     id: "summary",

@@ -9,7 +9,7 @@ export function HistoryCard() {
         height={508}
       />
       <figcaption className="card-figure-caption">
-        The former public bathroom as part of the above ground train on Allen Street
+        The site, formerly home to a public bathroom, was typical of the noisy and sunlight-starved streetscape that did not encourage neighborhood gatherings.
       </figcaption>
     </figure>
   );

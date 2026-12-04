@@ -4,6 +4,7 @@ import { CrowdCard } from "./CrowdCard";
 import { DemographicsCard } from "./DemographicsCard";
 import { HistoryCard } from "./HistoryCard";
 import { IntroCard } from "./IntroCard";
+import { MarketCard } from "./MarketCard";
 import { QuizCard } from "./QuizCard";
 import { ResidentsCard } from "./ResidentsCard";
 import { ResultsCard } from "./ResultsCard";
@@ -42,6 +43,7 @@ export function CardBody(props: CardProps) {
     case "history": return <HistoryCard />;
     case "demographics": return <DemographicsCard data={get("rings.json")} zips={opt("zips.json")} center={site ? [site.lon, site.lat] : [-73.990207, 40.719552]} />;
     case "value": return <ValueCard data={get("value.json")} />;
+    case "market": return <MarketCard />;
     case "summary": return <SummaryCard story={story} vote={props.vote} onVote={props.onVote} />;
     case "results": return <ResultsCard vote={props.vote} tally={props.tally} />;
   }

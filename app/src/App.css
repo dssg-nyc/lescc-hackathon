@@ -297,6 +297,7 @@ body {
   font-size: var(--text-sm);
   max-width: 36rem;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .caveat-src {

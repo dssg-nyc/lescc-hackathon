@@ -7,7 +7,7 @@ interface CaveatProps {
 export function Caveat({ text, onSources }: CaveatProps) {
   return (
     <p className="caveat">
-      {text}{" "}
+      {text ? <>{text}{" "}</> : null}
       <button type="button" className="caveat-src" onClick={onSources}>
         Sources
       </button>

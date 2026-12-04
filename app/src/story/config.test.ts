@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { CARDS } from "./config";
 
 describe("story config", () => {
-  it("has the ten cards in order", () => {
+  it("has the eleven cards in order", () => {
     expect(CARDS.map((c) => c.id)).toEqual([
       "intro", "crowd", "quiz", "residents", "address", "history",
-      "demographics", "value", "summary", "results",
+      "demographics", "value", "market", "summary", "results",
     ]);
   });
 

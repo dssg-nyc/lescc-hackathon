@@ -40,7 +40,7 @@ function App() {
   // Data-backed caveat and sources win over the config text once the file loads.
   const loaded = story && card.dataFile ? story[card.dataFile as DataFile] : null;
   const caveat = loaded?.ok ? loaded.data.caveat : card.caveat;
-  const sources = loaded?.ok ? loaded.data.sources : [];
+  const sources = loaded?.ok ? loaded.data.sources : (card.sources ?? []);
 
   const isWaiting = Boolean(card.waitsForInput) && !answered.has(card.id) && !(card.id === "summary" && vote);
   const delayMs = autoplayDelay(card.dataFile !== null);
@@ -204,7 +204,7 @@ function App() {
                 onAnswered={markAnswered}
                 onStart={start}
               />
-              <Caveat text={caveat} onSources={() => setSheetOpen(true)} />
+              <Caveat text={card.showCaveat === false ? "" : caveat} onSources={() => setSheetOpen(true)} />
             </article>
           )}
         </StoryShell>
