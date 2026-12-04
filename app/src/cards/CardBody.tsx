@@ -7,7 +7,6 @@ import { IntroCard } from "./IntroCard";
 import { MarketCard } from "./MarketCard";
 import { QuizCard } from "./QuizCard";
 import { ResidentsCard } from "./ResidentsCard";
-import { ResultsCard } from "./ResultsCard";
 import { SummaryCard } from "./SummaryCard";
 import type { CardProps } from "./types";
 import { Unavailable } from "./Unavailable";
@@ -45,6 +44,5 @@ export function CardBody(props: CardProps) {
     case "value": return <ValueCard data={get("value.json")} />;
     case "market": return <MarketCard />;
     case "summary": return <SummaryCard story={story} vote={props.vote} onVote={props.onVote} />;
-    case "results": return <ResultsCard vote={props.vote} tally={props.tally} />;
   }
 }

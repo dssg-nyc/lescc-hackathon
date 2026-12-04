@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
@@ -35,20 +35,11 @@ describe("App", () => {
     expect(window.location.hash).toBe("#crowd");
   });
 
-  it("a results link without a vote returns to the vote card", async () => {
-    window.location.hash = "#results";
-    render(<App />);
-    expect(await screen.findByRole("heading", { level: 1, name: /your call/i })).toBeInTheDocument();
-  });
-
-  it("voting unlocks results", async () => {
+  it("voting on summary saves the vote", async () => {
     window.location.hash = "#summary";
     render(<App />);
     fireEvent.click(await screen.findByRole("radio", { name: /cultural center/i }));
-    act(() => {
-      fireEvent.keyDown(window, { key: "ArrowRight" });
-    });
-    expect(await screen.findByText(/you voted/i)).toHaveTextContent(/cultural center/i);
+    expect(await screen.findByText(/vote saved/i)).toBeInTheDocument();
   });
 
   it("the info button opens the sheet with linked sources", async () => {

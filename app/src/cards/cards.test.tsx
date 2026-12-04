@@ -28,7 +28,6 @@ const base = () => ({
   onVote: vi.fn(),
   onAnswered: vi.fn(),
   onStart: vi.fn(),
-  tally: null,
 });
 
 beforeEach(() => {
@@ -118,12 +117,6 @@ describe("cards with real data", () => {
     render(<CardBody card={card("summary")} {...props} />);
     fireEvent.click(screen.getByRole("radio", { name: /cultural center/i }));
     expect(props.onVote).toHaveBeenCalledWith("cultural_center");
-  });
-
-  it("results shows the visitor's pick and says when the tally is unavailable", () => {
-    render(<CardBody card={card("results")} {...base()} vote="food_truck" />);
-    expect(screen.getByText(/you voted/i)).toHaveTextContent(/food truck/i);
-    expect(screen.getByText(/results unavailable/i)).toBeInTheDocument();
   });
 
   it("a card whose file failed shows the error state, not a number", () => {

@@ -14,8 +14,7 @@ export type CardId =
   | "demographics"
   | "value"
   | "market"
-  | "summary"
-  | "results";
+  | "summary";
 
 /** Card background. Proposal is green; baseline is grey. Red is never a tone. */
 export type CardTone = "light" | "dark" | "green";
@@ -128,13 +127,5 @@ export const CARDS: readonly Card[] = [
     tone: "dark",
     dataFile: null,
     waitsForInput: true,
-  },
-  {
-    id: "results",
-    label: "RESULTS",
-    headline: "How visitors voted.",
-    caveat: "Self-selected visitors. Not a survey or a poll of residents.",
-    tone: "light",
-    dataFile: null,
   },
 ];

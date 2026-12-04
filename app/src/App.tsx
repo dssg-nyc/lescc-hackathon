@@ -3,8 +3,8 @@ import { CardBody } from "./cards/CardBody";
 import { Caveat } from "./components/Caveat";
 import { SourceSheet } from "./components/SourceSheet";
 import { StoryShell } from "./components/StoryShell";
-import type { DataFile, Votes } from "./data/schema";
-import { fetchTally, submitVote, VOTE_ENDPOINT } from "./data/voteApi";
+import type { DataFile } from "./data/schema";
+import { submitVote, VOTE_ENDPOINT } from "./data/voteApi";
 import { useStoryData } from "./data/useStoryData";
 import { useAutoplay } from "./hooks/useAutoplay";
 import { useVote, type VoteChoice } from "./hooks/useVote";
@@ -35,7 +35,6 @@ function App() {
   const firstRender = useRef(true);
   const story = useStoryData();
   const { vote, cast } = useVote();
-  const [tally, setTally] = useState<Votes | null>(null);
 
   // Data-backed caveat and sources win over the config text once the file loads.
   const loaded = story && card.dataFile ? story[card.dataFile as DataFile] : null;
@@ -46,11 +45,6 @@ function App() {
   const delayMs = autoplayDelay(card.dataFile !== null);
   const next = useCallback(() => go(index + 1), [go, index]);
 
-  // #results opens only after a vote; a direct link without one goes back to the vote.
-  useEffect(() => {
-    if (card.id === "results" && !vote) go(CARDS.findIndex((c) => c.id === "summary"));
-  }, [card.id, vote, go]);
-
   const markAnswered = useCallback(() => {
     setAnswered((prev) => new Set(prev).add(card.id));
   }, [card.id]);
@@ -59,23 +53,10 @@ function App() {
     (choice: VoteChoice) => {
       if (vote) return;
       cast(choice);
-      setPlaying(true); // carry the viewer on to the results
-      submitVote(VOTE_ENDPOINT, choice).then((t) => t && setTally(t));
+      void submitVote(VOTE_ENDPOINT, choice);
     },
     [cast, vote],
   );
-
-  // Refresh the tally whenever the results card opens.
-  useEffect(() => {
-    if (card.id !== "results" || !vote) return;
-    let alive = true;
-    fetchTally().then((t) => {
-      if (alive && t) setTally(t);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [card.id, vote]);
 
   useAutoplay({
     enabled: story !== null && playing && !sheetOpen && !isWaiting && index < last,
@@ -199,7 +180,6 @@ function App() {
                 card={card}
                 story={story}
                 vote={vote}
-                tally={tally}
                 onVote={onVote}
                 onAnswered={markAnswered}
                 onStart={start}

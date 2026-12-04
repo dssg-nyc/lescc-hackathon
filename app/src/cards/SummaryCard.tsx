@@ -21,7 +21,7 @@ export function SummaryCard({ story, vote, onVote }: { story: LoadedStory; vote:
     <>
       <ul className="recap">{recap(story).map((l) => <li key={l}>{l}</li>)}</ul>
       <GuessTiles legend="Your vote" options={VOTE_OPTIONS} chosen={vote} onChoose={(id) => onVote(id as VoteChoice)} />
-      {vote && <p className="card-meta" aria-live="polite">Vote saved. Results are next.</p>}
+      {vote && <p className="card-meta" aria-live="polite">Vote saved.</p>}
     </>
   );
 }
